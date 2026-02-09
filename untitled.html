@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohit Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#06080f;
+color:white;
+padding:30px;
+overflow-x:hidden;
+}
+
+/* ===== WELCOME SCREEN ===== */
+
+#welcomeScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:radial-gradient(circle at center,#0a1224,#02040a);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+animation:fadeOut 1.5s ease forwards;
+animation-delay:3.5s;
+}
+
+.welcomeMain{
+font-size:18px;
+letter-spacing:8px;
+color:#8fd3ff;
+margin-bottom:10px;
+animation:fadeUp 1s forwards;
+}
+
+.welcomeTitle{
+font-family:'Cinzel',serif;
+font-size:70px;
+letter-spacing:8px;
+background:linear-gradient(90deg,#ffffff,#00aaff,#ff0080,#ffffff);
+background-size:300%;
+-webkit-background-clip:text;
+color:transparent;
+animation:gradientFlow 3s linear infinite,zoomIn 1.5s ease;
+}
+
+.welcomeSub{
+font-size:26px;
+letter-spacing:6px;
+margin-top:10px;
+color:#cfe9ff;
+animation:fadeDown 1.5s forwards;
+}
+
+@keyframes fadeUp{
+0%{opacity:0;transform:translateY(30px);}
+100%{opacity:1;transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+0%{opacity:0;transform:translateY(-30px);}
+100%{opacity:1;transform:translateY(0);}
+}
+
+@keyframes zoomIn{
+0%{opacity:0;transform:scale(0.6);}
+100%{opacity:1;transform:scale(1);}
+}
+
+@keyframes gradientFlow{
+0%{background-position:0%}
+100%{background-position:300%}
+}
+
+@keyframes fadeOut{
+100%{opacity:0;visibility:hidden;}
+}
+
+/* PARALLAX LIGHT EFFECT */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:120%;
+background:radial-gradient(circle,rgba(0,150,255,0.15),transparent 70%);
+z-index:-1;
+animation:parallaxMove 12s linear infinite alternate;
+}
+
+@keyframes parallaxMove{
+0%{transform:translateY(-40px);}
+100%{transform:translateY(40px);}
+}
+
+/* TITLE */
+
+.title{
+text-align:center;
+margin-bottom:50px;
+font-family:'Cinzel',serif;
+}
+
+.neonName{
+font-size:48px;
+background:linear-gradient(90deg,#ffffff,#7dd3ff,#ffffff);
+-webkit-background-clip:text;
+color:transparent;
+text-shadow:0 0 10px #00bfff,0 0 25px #00bfff;
+animation:neonPulse 2s infinite alternate;
+}
+
+@keyframes neonPulse{
+0%{text-shadow:0 0 5px #00bfff;}
+100%{text-shadow:0 0 25px #00e1ff,0 0 40px #ff0080;}
+}
+
+/* CARD */
+
+.card{
+position:relative;
+background:rgba(255,255,255,0.05);
+border-radius:25px;
+padding:25px;
+margin-bottom:30px;
+backdrop-filter:blur(18px);
+overflow:hidden;
+box-shadow:0 0 40px rgba(0,0,0,0.8);
+animation:float 5s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-6px);}
+100%{transform:translateY(0);}
+}
+
+.card::before{
+content:"";
+position:absolute;
+top:-40%;
+left:-40%;
+width:80%;
+height:180%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.25),transparent);
+transform:rotate(25deg);
+animation:glassMove 6s infinite linear;
+}
+
+@keyframes glassMove{
+0%{left:-40%;}
+100%{left:140%;}
+}
+
+.section{
+font-family:'Cinzel',serif;
+font-size:24px;
+margin-bottom:15px;
+background:linear-gradient(90deg,#9bd4ff,#ffffff);
+-webkit-background-clip:text;
+color:transparent;
+animation:sectionGlow 3s infinite alternate;
+}
+
+@keyframes sectionGlow{
+0%{text-shadow:0 0 8px #00aaff;}
+100%{text-shadow:0 0 25px #ff0080;}
+}
+
+ul{
+padding-left:20px;
+line-height:1.8;
+}
+
+.bottomThanks{
+text-align:center;
+opacity:0.8;
+margin-top:50px;
+font-size:18px;
+}
+
+/* ===== GLASS NEON WHATSAPP BUTTON ===== */
+
+.whatsappSticky{
+position:fixed;
+bottom:25px;
+right:25px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.2);
+color:#25D366;
+font-size:18px;
+padding:14px 22px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+box-shadow:0 0 15px #25D366;
+z-index:9999;
+display:flex;
+align-items:center;
+gap:10px;
+
+/* Hidden during welcome */
+opacity:0;
+animation:showWhatsapp 1s ease forwards;
+animation-delay:5s;
+}
+
+.whatsappSticky:hover{
+transform:scale(1.08);
+box-shadow:0 0 25px #25D366,0 0 40px #25D366;
+}
+
+@keyframes showWhatsapp{
+to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="welcomeScreen">
+<div class="welcomeMain">WELCOME TO</div>
+<div class="welcomeTitle">ROHIT</div>
+<div class="welcomeSub">VISUAL STUDIO</div>
+</div>
+
+<div class="title">
+<h1 class="neonName">Rohit</h1>
+<p>Professional Video Editor & Shooter</p>
+</div>
+
+<div class="card">
+📞 +91 9955109491 <br>
+📧 rohitrajk9525@gmail.com <br>
+📍 Bihar, India
+</div>
+
+<div class="card">
+<div class="section">🎥 CINEMATIC VIDEO EDITING</div>
+<ul>
+<li>Wedding Cinematic Editing — 💎 Custom Quote</li>
+<li>Pre-Wedding / Couple Films — 🎁 Package Available</li>
+<li>Reel & Shorts Editing — ⚡ Flexible Plans</li>
+<li>YouTube Long Video Editing — 📽️ Project Based</li>
+<li>Music Video Editing — 🎼 Creative Quote</li>
+<li>Event & Commercial Editing — 🧾 On Request</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="section">✨ PREMIUM MOTION GRAPHICS</div>
+<ul>
+<li>After Effects Motion Graphics — 🚀 Creative Package</li>
+<li>Logo Animation — 🔥 Custom Quote</li>
+<li>Title & Intro Animation — 🎬 Package Available</li>
+<li>Promotional Motion Ads — 📢 Brand Based</li>
+<li>Social Media Motion Posts — 📱 Flexible Plans</li>
+<li>Explainer Motion Graphics — 🧠 Project Based</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="section">⭐ ADD-ON PREMIUM FEATURES</div>
+<ul>
+<li>Advanced Color Grading — 🎨 Add-On</li>
+<li>Sound Design & Mixing — 🔊 Audio Package</li>
+<li>Cinematic Transitions — 🌌 Style Upgrade</li>
+<li>AI Enhancement — 🤖 Premium Upgrade</li>
+<li>4K Export — 📀 Quality Upgrade</li>
+<li>Fast Delivery — ⏳ Express Service</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="section">🖥️ DESIGN SOFTWARE SUPPORT</div>
+<ul>
+<li>Canva Design Available</li>
+<li>CorelDRAW Pro Design Available</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="section">📞 CONTACT & BOOKING</div>
+👤 Rohit Kumar <br>
+🎬 Professional Video Editor & Shooter <br>
+📞 9955109491 <br>
+📍 Patna, Bihar
+</div>
+
+<div class="bottomThanks">
+🙏 Thank You For Choosing Rohit Visual Studio
+</div>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/919955109491" target="_blank" class="whatsappSticky">
+💬 WhatsApp Booking
+</a>
+
+</body>
+</html>
